@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMU Medical Entrance - Paper 2: Hell Week</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --paper-bg: #fdfbf7;
+            --ink-color: #1a1a1a;
+            --accent-red: #8b0000; /* Darker red for Hell Week */
+            --accent-gold: #b8860b;
+        }
+
+        body {
+            font-family: 'Tinos', 'Times New Roman', serif;
+            background-color: #2d2d2d; /* Darker background for contrast */
+            color: var(--ink-color);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .paper-shadow {
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .serif-title {
+            font-family: 'Tinos', 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Scrollbar */
+        .passage-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .passage-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .passage-scroll::-webkit-scrollbar-thumb {
+            background: #555; 
+            border-radius: 4px;
+        }
+        .passage-scroll::-webkit-scrollbar-thumb:hover {
+            background: #000; 
+        }
+
+        /* Options */
+        .option-input:checked + label {
+            background-color: var(--accent-red);
+            color: white;
+            border-color: var(--accent-red);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body { background: white; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-center p-4">
+
+    <!-- SCREEN 1: WELCOME -->
+    <div id="welcome-screen" class="bg-[#fdfbf7] w-full max-w-4xl p-12 rounded-lg paper-shadow fade-in relative overflow-hidden">
+        <!-- Hell Week Banner -->
+        <div class="absolute top-0 left-0 w-full h-4 bg-gradient-to-r from-red-900 via-red-700 to-red-900"></div>
+        
+        <div class="text-center mb-10 mt-4">
+            <h2 class="text-xl text-red-800 uppercase tracking-widest mb-2 font-bold">Paper 2: Hell Week Simulator</h2>
+            <h1 class="text-5xl serif-title mb-4">Target Score: 80%+</h1>
+            <div class="flex justify-center gap-6 text-sm font-bold border-t-2 border-b-2 border-red-900 py-4 mt-6 text-red-900">
+                <span><i class="fa-regular fa-clock mr-2"></i>90 MINUTES</span>
+                <span><i class="fa-solid fa-list-ol mr-2"></i>80 QUESTIONS</span>
+                <span><i class="fa-solid fa-brain mr-2"></i>FOCUS: ENDURANCE</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-4">
+                <h3 class="text-2xl font-bold border-b-2 border-black pb-2">Candidate Login</h3>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Student Name</label>
+                    <input type="text" id="student-name" class="w-full p-3 border-2 border-gray-300 rounded bg-white focus:border-red-800 outline-none transition font-serif text-lg" placeholder="Enter full name">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold mb-1">Student Number</label>
+                    <input type="text" id="student-id" class="w-full p-3 border-2 border-gray-300 rounded bg-white focus:border-red-800 outline-none transition font-serif text-lg" placeholder="e.g., 6501001">
+                </div>
+                <div class="bg-red-50 p-4 border-l-4 border-red-700 text-sm italic text-red-900">
+                    <p><strong>Warning:</strong> This simulation is designed to test fatigue management. The difficulty curve is non-linear. Visual integration and pronoun mapping are mandatory.</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-gray-100 p-6 rounded-lg border border-gray-200">
+                    <h4 class="font-bold mb-2 uppercase text-xs text-gray-600">Special Protocols</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-sm font-serif">
+                        <li><strong>Reference Hell:</strong> Questions 69-80 require mapping antecedents for <em>every</em> pronoun.</li>
+                        <li><strong>Visual Triage:</strong> Part D requires synthesizing data from multiple graphs.</li>
+                        <li><strong>Timing Traps [T]:</strong> Some questions are designed to waste time. Recognize and skip if stuck.</li>
+                    </ul>
+                </div>
+                <button onclick="startExam()" class="w-full bg-red-900 hover:bg-red-800 text-white text-xl py-4 rounded shadow-lg transition transform hover:-translate-y-1 font-serif">
+                    Initiate Simulation <i class="fa-solid fa-skull ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: EXAM INTERFACE -->
+    <div id="exam-screen" class="hidden w-full max-w-7xl h-[90vh] flex flex-col paper-shadow bg-[#fdfbf7] rounded-lg overflow-hidden fade-in">
+        
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-300 p-4 flex justify-between items-center shadow-sm z-10">
+            <div>
+                <span class="block text-xs text-gray-500 uppercase">Candidate</span>
+                <span id="display-name" class="font-bold text-lg">Student Name</span>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="text-center">
+                    <span class="block text-xs text-gray-500 uppercase">Total Time</span>
+                    <div class="text-2xl font-bold text-red-800" id="total-timer">90:00</div>
+                </div>
+            </div>
+            
+            <button onclick="submitEarly()" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded text-sm font-serif">
+                Submit Exam
+            </button>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-gray-200 h-1.5">
+            <div id="progress-bar" class="bg-red-700 h-1.5 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- Main Content Split -->
+        <div class="flex-1 flex overflow-hidden">
+            
+            <!-- Left: Passage / Data -->
+            <div class="w-1/2 p-8 overflow-y-auto passage-scroll border-r border-gray-300 bg-white relative">
+                <span class="absolute top-4 left-4 bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded border border-gray-300 uppercase tracking-wide font-bold">Section Material</span>
+                <div id="passage-container" class="mt-8 text-lg leading-relaxed text-justify font-serif">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+
+            <!-- Right: Question Interaction -->
+            <div class="w-1/2 p-8 flex flex-col bg-[#fdfbf7] relative">
+                <div class="flex-1 flex flex-col justify-center">
+                    <div class="mb-2 text-sm text-red-800 font-bold uppercase tracking-wide" id="question-category">Category</div>
+                    <div class="text-sm text-gray-400 mb-2">Question <span id="q-num">1</span> of 80</div>
+                    <h3 class="text-2xl font-bold mb-8" id="question-text">Question loading...</h3>
+                    
+                    <div id="options-container" class="space-y-4">
+                        <!-- Options injected via JS -->
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center">
+                    <div class="text-xs text-gray-500 italic">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> No Return Policy Active
+                    </div>
+                    <button onclick="nextQuestion()" class="bg-red-900 text-white px-8 py-3 rounded text-lg shadow hover:bg-red-800 transition flex items-center gap-2 font-serif">
+                        Next Question <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: REPORT -->
+    <div id="result-screen" class="hidden w-full max-w-5xl bg-white p-12 rounded-lg paper-shadow fade-in my-8">
+        <div id="report-content">
+            <div class="border-b-4 border-double border-red-900 pb-6 mb-6 text-center">
+                <h1 class="text-4xl font-bold serif-title mb-2 text-red-900">CMU MEDICAL ENTRANCE - HELL WEEK</h1>
+                <h2 class="text-xl text-gray-600">DIAGNOSTIC PERFORMANCE REPORT</h2>
+            </div>
+
+            <div class="flex justify-between mb-8 text-lg border-b border-gray-200 pb-4">
+                <div>
+                    <p><strong>Candidate:</strong> <span id="report-name"></span></p>
+                    <p><strong>ID:</strong> <span id="report-id"></span></p>
+                </div>
+                <div class="text-right">
+                    <p><strong>Date:</strong> <span id="report-date"></span></p>
+                    <p><strong>Sim Code:</strong> PAPER-2-HELL</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-8 mb-10">
+                <div class="col-span-1 bg-red-50 p-6 rounded border border-red-100 text-center">
+                    <h3 class="text-gray-500 uppercase text-sm font-bold mb-2">Final Score</h3>
+                    <div class="text-6xl font-bold text-red-900 mb-2"><span id="score-val">0</span>%</div>
+                    <div class="text-sm font-bold" id="score-grade">Evaluating...</div>
+                </div>
+                <div class="col-span-2">
+                    <h3 class="text-xl font-bold mb-4 border-b border-gray-300 pb-2">Trap Analysis & Proficiency</h3>
+                    <div class="grid grid-cols-2 gap-4" id="analytics-grid">
+                        <!-- JS Injection -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6 mb-8">
+                <div>
+                    <h3 class="text-lg font-bold bg-green-100 p-2 border-l-4 border-green-500 mb-2">Survival Strengths</h3>
+                    <ul id="strengths-list" class="list-disc pl-5 text-gray-700"></ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold bg-red-100 p-2 border-l-4 border-red-500 mb-2">Critical Failure Points</h3>
+                    <ul id="weaknesses-list" class="list-disc pl-5 text-gray-700"></ul>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs text-gray-400 mt-12 pt-4 border-t">
+                Generated by CMU Medical Practice System • Hell Week Protocol
+            </div>
+        </div>
+
+        <div class="mt-8 flex justify-center gap-4 no-print">
+            <button onclick="downloadReport()" class="bg-blue-700 text-white px-6 py-3 rounded shadow hover:bg-blue-600 font-serif flex items-center gap-2">
+                <i class="fa-solid fa-file-word"></i> Download Word Doc
+            </button>
+            <button onclick="window.print()" class="bg-gray-700 text-white px-6 py-3 rounded shadow hover:bg-gray-600 font-serif flex items-center gap-2">
+                <i class="fa-solid fa-print"></i> Print Report
+            </button>
+        </div>
+    </div>
+
+    <!-- LOGIC -->
+    <script>
+        // --- PASSAGE DATA (Fully Generated) ---
+        const passages = {
+            A1: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage A1: Single-Cell Sequencing & Tumor Heterogeneity</h3>
+                <p class="mb-4">Single-cell RNA sequencing (scRNA-seq) has unveiled staggering intratumoral heterogeneity, revealing that bulk tumor transcriptomes mask critical subclonal populations driving therapy resistance. Historically, oncology relied on "bulk" sequencing, effectively blending the genetic material of thousands of cells into a single average profile. This approach is akin to analyzing a fruit smoothie to understand the distinct taste of a strawberry; the specific characteristics of rare but lethal cell types are diluted and lost in the aggregate data. These findings challenge the paradigm of treating tumors as homogeneous entities and necessitate rethinking targeted therapy design.</p>
+                <p class="mb-4">Traditional bulk sequencing averages gene expression across millions of cells, obscuring rare but resilient cancer stem cells that reinitiate disease after treatment cessation. In many aggressive cancers, such as glioblastoma or pancreatic ductal adenocarcinoma, the bulk of the tumor mass may respond to chemotherapy, leading to tumor shrinkage. However, a tiny fraction of cells, perhaps less than 1%, possesses distinct survival mechanisms. Because their signal is drowned out by the dying majority, these stem cells remain undetected by standard diagnostic assays, explaining frequent relapse in ostensibly "cured" patients.</p>
+                <p class="mb-4">By contrast, scRNA-seq resolves individual cellular transcriptional profiles, identifying distinct subpopulations based on cell-cycle phase, metabolic state, and stemness markers. This technology isolates cells in microfluidic droplets, tagging each transcript with a unique barcode before sequencing. The resulting data allow researchers to construct high-dimensional maps of the tumor ecosystem. This resolution permits mapping of developmental trajectories, showing how non-stem cells dedifferentiate into therapy-resistant states under selective pressure.</p>
+                <p class="mb-4">Researchers recently applied this technique to melanoma, uncovering a dormant subpopulation expressing low levels of the surface antigen targeted by immunotherapy. In these patients, checkpoint inhibitors were expected to unleash T-cells against the tumor. However, scRNA-seq revealed that while the majority of melanoma cells expressed the target antigen, a small subset had downregulated it, effectively becoming invisible to the immune system. These cells evade T-cell detection precisely because their antigen presentation falls below immune surveillance thresholds.</p>
+                <p class="mb-4">Critically, this evasion mechanism is not genetically encoded but rather epigenetically regulated, allowing rapid phenotypic switching when the microenvironment shifts. Unlike genetic mutations, which are permanent and hard-wired, epigenetic changes involve reversible modifications to DNA packaging. This means the cancer cells can toggle between "visible" and "invisible" states depending on the presence of the drug or immune threat. Such plasticity renders static biomarkers inadequate for predicting therapeutic response.</p>
+                <p class="mb-4">Furthermore, spatial transcriptomics, which maps gene expression onto tumor architecture, reveals that these dormant cells localize in hypoxic niches furthest from blood vessels. By preserving the spatial context often lost in dissociation protocols, scientists found that these resistant clones cluster in areas with low oxygen and poor nutrient supply. This isolation is not accidental; the hypoxic stress induces the very epigenetic changes that confer resistance. This spatial segregation limits drug penetration, providing a second layer of protection beyond immune evasion.</p>
+                <p class="mb-4">Clinical implications are profound: sequential therapy targeting both active and dormant populations may be required, yet current trial designs evaluate only short-term bulk tumor shrinkage. Drugs that kill the rapidly dividing, antigen-positive cells may inadvertently select for the dormant, antigen-negative ones, clearing the way for them to expand. Trials that declare success based on a 50% reduction in tumor volume miss the expansion of the lethal subclone. They therefore fail to capture long-term relapse prevention, the ultimate metric of success.</p>
+                <p class="mb-4">Ultimately, integrating scRNA-seq into clinical pipelines will enable dynamic monitoring of subclonal architecture, guiding adaptive therapy adjustments. Future oncologists may perform serial biopsies, sequencing single cells to track how the tumor evolves in real-time and switching drugs to counter emerging resistance phenotypes. Until then, clinicians must acknowledge that what they cannot detect may ultimately kill their patients.</p>
+            `,
+            A2: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage A2: Germline vs. Somatic Editing</h3>
+                <p class="mb-4">The regulatory chasm between germline and somatic gene editing reflects profound differences in ethical considerations, risk profiles, and transgenerational consequences. While both utilize tools like CRISPR-Cas9 to alter DNA, the scope of their impact diverges sharply. Somatic editing affects only the treated individual, whereas germline editing alters the human gene pool itself. Navigating this divide demands unprecedented international coordination and adaptive legal frameworks.</p>
+                <p class="mb-4">Germline editing modifies sperm, eggs, or embryos, rendering alterations heritable by all future descendants. Because the edit occurs before the separation of the germline, every cell in the developing organism—including its own reproductive cells—will carry the modification. This introduces the possibility of "correcting" a disease once and for all in a family line, but it also means any error will be propagated indefinitely. This permanence amplifies concerns about unintended consequences, consent violations, and potential eugenic applications.</p>
+                <p class="mb-4">In contrast, somatic therapy targets only the patient's non-reproductive cells, confining effects to a single individual. Examples include editing bone marrow cells to cure sickle cell anemia or retinal cells to restore sight. If an off-target mutation occurs, it dies with the patient and affects no one else. This containment significantly reduces ethical complexity but limits treatment scope to non-hereditary conditions.</p>
+                <p class="mb-4">The 2018 He Jiankui scandal, involving unauthorized CRISPR editing of twin embryos, catalyzed global moratoriums on germline research. The scientist's claim of creating HIV-resistant babies shocked the scientific community, revealing how easily accessible technology could be deployed without oversight. The reaction was swift condemnation and a freeze on funding and approvals. Yet these moratoriums may inadvertently hinder legitimate research into preventing monogenic diseases like Tay-Sachs.</p>
+                <p class="mb-4">Regulatory bodies like the FDA and EMA have issued stringent guidelines requiring decades of preclinical safety data for germline applications. They demand proof that off-target effects are non-existent and that the edit remains stable over generations in animal models. While prudent, the timeline for such studies far exceeds the pace of innovation. Such requirements effectively constitute a de facto ban, given rapid technological evolution rendering long-term studies obsolete before completion.</p>
+                <p class="mb-4">Meanwhile, somatic gene therapies have achieved clinical approval, with Luxturna restoring vision in RPE65-mediated inherited retinal dystrophy. This therapy involves injecting a viral vector carrying the correct gene directly into the eye. Its approval marked a watershed moment, proving that gene therapy could move from science fiction to standard of care. This success demonstrates regulatory pathways *do* exist for gene editing when risks are contained.</p>
+                <p class="mb-4">However, even somatic editing faces challenges, particularly regarding off-target effects and long-term immunogenicity. The viral vectors used to deliver the tools can trigger immune responses that neutralize the therapy or cause dangerous inflammation. Furthermore, CRISPR is not perfectly specific; it can cut similar-looking DNA sequences elsewhere in the genome, potentially causing cancer. These concerns have delayed approval for sickle cell disease treatments despite promising trial data.</p>
+                <p class="mb-4">International harmonization remains elusive; while the UK permits licensed germline research, the US prohibits federal funding for such work. Different cultural and religious values regarding the sanctity of the embryo drive these policy divergences. In a globalized scientific community, this creates a patchwork of legality. This fragmentation creates "regulatory arbitrage," where researchers relocate to permissive jurisdictions.</p>
+                <p class="mb-4">Ultimately, a tiered regulatory framework distinguishing therapeutic germline editing from enhancement applications may provide a balanced path forward. Rather than a blanket ban, regulators could permit editing for fatal, incurable diseases where no other option exists, while strictly prohibiting cosmetic or cognitive enhancements. Without such nuance, humanity risks forfeiting life-saving technologies due to ethical paralysis.</p>
+            `,
+            B1: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage B1: Inflammatory-Cardiac Remodeling Crosstalk</h3>
+                <p class="mb-4">Post-myocardial infarction inflammatory cascades and subsequent cardiac remodeling engage in bidirectional crosstalk, where each process amplifies the other, potentially precipitating heart failure. The heart's response to injury is not merely a sequence of isolated events but a complex, interacting system. Inflammation triggers structural changes, and the mechanical stress of those changes re-triggers inflammation. Interrupting this vicious cycle at multiple nodes has become the holy grail of post-MI therapeutics.</p>
+                <p class="mb-4">Necrotic cardiomyocytes release damage-associated molecular patterns (DAMPs) that activate innate immune cells, initiating the inflammatory phase. When heart muscle dies from lack of oxygen, cell membranes rupture, spilling intracellular contents into the extracellular space. These molecules act as danger signals. These DAMPs, particularly high-mobility group box 1 protein (HMGB1), recruit neutrophils within hours, perpetuating tissue injury.</p>
+                <p class="mb-4">Neutrophils subsequently release reactive oxygen species (ROS) and proteases that degrade the extracellular matrix, weakening the infarcted wall. The matrix acts as the scaffold holding heart cells together; when it is digested, the structural integrity of the ventricle is compromised. This allows the heart wall to stretch and thin under pressure. This degradation, while necessary for debris clearance, simultaneously predisposes to ventricular rupture if unchecked.</p>
+                <p class="mb-4">Macrophages transition from pro-inflammatory (M1) to reparative (M2) phenotypes approximately five days post-MI, orchestrating the proliferative phase. M1 macrophages are the "soldiers" that eat dead cells and bacteria, while M2 macrophages are the "builders" that signal for reconstruction. A failure in this switch keeps the heart in a chronic state of inflammation. This transition is critical; delayed M2 polarization extends inflammation and exacerbates adverse remodeling.</p>
+                <p class="mb-4">The reparative macrophages secrete transforming growth factor-beta (TGF-β), which activates fibroblasts to become myofibroblasts. Myofibroblasts are contractile cells that produce massive amounts of extracellular matrix components. They stitch the wound together, but the "thread" they use—collagen—is stiff and does not conduct electricity or contract like muscle. These myofibroblasts deposit collagen type I, forming a scar that replaces contractile tissue but impairs pumping efficiency.</p>
+                <p class="mb-4">Concurrently, inflammatory cytokines like interleukin-1β directly depress cardiomyocyte contractility through calcium-handling protein modulation. Inflammation doesn't just cause structural issues; it functionally stuns the living heart muscle. The cytokines interfere with the sarcoplasmic reticulum's ability to cycle calcium, which is the trigger for muscle contraction. This functional impairment compounds the mechanical disadvantage caused by scar formation.</p>
+                <p class="mb-4">Anti-inflammatory therapies, such as colchicine, show promise by shortening the inflammatory window, yet risk impairing necessary wound healing. If inflammation is suppressed too aggressively or too early, the debris is never cleared, and the scar never forms properly, leading to a weak, prone-to-rupture wall. These agents thus walk a therapeutic tightrope between benefit and harm.</p>
+                <p class="mb-4">Ultimately, precision medicine approaches targeting patient-specific inflammatory profiles may optimize this balance. Instead of broad-spectrum immunosuppression, future therapies might target specific cytokines or macrophage subsets based on a patient's genetic risk profile. Until biomarkers identify ideal candidates, clinicians must rely on conventional renin-angiotensin-aldosterone system (RAAS) inhibitors, which indirectly modulate inflammation.</p>
+            `,
+            B2: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage B2: Neuroendocrine Blood Pressure Regulation</h3>
+                <p class="mb-4">The neuroendocrine axis integrates baroreceptor signals, renal perfusion status, and sympathetic outflow to maintain blood pressure within a narrow physiological range through multiple feedback loops. This system is a marvel of biological engineering, capable of adjusting hemodynamics whether an individual is sleeping, sprinting, or bleeding. It relies on redundant sensors and effectors to ensure vital organ perfusion. Dysregulation of any component can lead to hypertension or orthostatic hypotension.</p>
+                <p class="mb-4">Baroreceptors in the carotid sinus and aortic arch detect arterial stretch, transmitting signals via the glossopharyngeal and vagus nerves to the nucleus tractus solitarius (NTS) in the brainstem. These stretch receptors fire constantly; when pressure rises, the firing rate increases, inhibiting the sympathetic nervous system. Conversely, when pressure falls, they fall silent. Reduced stretch, as occurs during hypotension, decreases inhibitory signaling to sympathetic premotor neurons.</p>
+                <p class="mb-4">Consequently, the rostral ventrolateral medulla (RVLM) activates sympathetic efferents, increasing heart rate, contractility, and vascular tone. This is the "fight or flight" arm of the autonomic nervous system kicking into gear to restore pressure. It constricts arterioles to increase resistance and beats the heart harder to pump more volume. This reflex raises blood pressure within seconds, demonstrating its role in acute compensation.</p>
+                <p class="mb-4">Simultaneously, the juxtaglomerular apparatus in the kidneys senses decreased perfusion pressure and secretes renin. While the neural reflex handles the immediate crisis, the kidney prepares for the long haul. Renin is an enzyme that acts on a circulating protein produced by the liver. This initiates the renin-angiotensin-aldosterone system (RAAS), a slower but more sustained pressure elevation mechanism.</p>
+                <p class="mb-4">Renin converts angiotensinogen to angiotensin I, which ACE then converts to angiotensin II, a potent vasoconstrictor. Angiotensin II is one of the most powerful pressure-raising molecules in the body. It clamps down on blood vessels and also acts on the brain to stimulate thirst. Angiotensin II also stimulates aldosterone release, promoting sodium and water retention, further increasing blood volume.</p>
+                <p class="mb-4">Paradoxically, chronic hypertension desensitizes baroreceptors, shifting their operating range upward and perpetuating elevated pressure. If pressure remains high for days or weeks, the receptors adapt, accepting the high pressure as the "new normal." They stop signaling for a reduction in pressure, effectively locking the system in a hypertensive state. This baroreceptor resetting contributes to treatment resistance in long-standing hypertension.</p>
+                <p class="mb-4">The hypothalamic-pituitary-adrenal axis further modulates this system through cortisol release, which sensitizes vascular smooth muscle to catecholamines. Stress hormones do not directly vasoconstrict significantly, but they make the vessels more responsive to adrenaline and noradrenaline. Chronic stress thus exacerbates hypertension through this neuroendocrine crosstalk.</p>
+                <p class="mb-4">Pharmacological interventions target multiple nodes: beta-blockers reduce sympathetic outflow, ACE inhibitors block angiotensin II formation, and diuretics counteract aldosterone effects. Because the system is redundant, blocking one pathway often leads to a compensatory rise in another, necessitating combination therapy. These drugs collectively illustrate the redundancy built into blood pressure regulation.</p>
+                <p class="mb-4">Ultimately, successful management requires identifying patient-specific dysregulated pathways. Some patients may have "high-renin" hypertension, while others have "sympathetic-driven" hypertension. Personalized polypharmacy may replace current one-size-fits-all approaches in resistant hypertension.</p>
+            `,
+            C1: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage C1: Quantum Chemistry in Enzyme Catalysis</h3>
+                <p class="mb-4">Quantum tunneling, a phenomenon where particles penetrate energy barriers classically insurmountable, fundamentally underpins enzymatic catalysis rates exceeding classical transition-state theory predictions. In classical physics, a particle must have enough energy to climb over a barrier to get to the other side. If it lacks that energy, it bounces back. Quantum mechanics, however, treats particles as waves of probability. This quantum-mechanical contribution challenges traditional biochemistry paradigms and explains why some reactions accelerate a trillion-fold in enzyme active sites.</p>
+                <p class="mb-4">Hydrogen transfer reactions, ubiquitous in oxidation-reduction enzymes, exhibit temperature-independent kinetic isotope effects (KIEs) at low temperatures. Typically, reaction rates drop as temperature drops because fewer molecules have the energy to cross the activation barrier. However, in certain enzymatic reactions, the rate plateaus and remains constant despite cooling. Such independence signals quantum tunneling, where proton wavefunction overlap dominates over thermal activation.</p>
+                <p class="mb-4">Experimental evidence from soybean lipoxygenase shows KIE values exceeding 80, far beyond classical limits of ~7, confirming extensive tunneling. The Kinetic Isotope Effect compares the reaction rate with hydrogen versus its heavier isotope, deuterium. Since deuterium is heavier, its wavelength is shorter, and it tunnels much less efficiently. The massive discrepancy in rates is the smoking gun. Computational models incorporating tunneling corrections accurately predict these observed rates, validating the quantum-mechanical framework.</p>
+                <p class="mb-4">The enzyme's active site environment orchestrates this by compressing the donor-acceptor distance to <0.3 Å, maximizing wavefunction overlap. The protein structure acts like a vice, clamping the substrate and the cofactor so close together that the hydrogen atom's position becomes uncertain enough to exist in both places at once. This compression is achieved through precisely positioned hydrogen-bonding networks that transiently shorten during the catalytic cycle.</p>
+                <p class="mb-4">Additionally, protein dynamics—specifically, conformational sampling along the reaction coordinate—fluctuate the energy barrier height. The protein is not a static rock; it vibrates and breathes. These motions bring the donor and acceptor into the "tunneling ready" configuration. These fluctuations allow the system to access tunneling-ready configurations stochastically, linking enzyme motion directly to catalytic efficiency.</p>
+                <p class="mb-4">Critics argue that quantum effects are peripheral, with classical dynamics explaining most catalytic rate enhancements. They posit that simple electrostatic stabilization and correct orientation account for the majority of the speed boost, and tunneling is merely a minor correction term. However, even they concede that certain reactions, particularly those involving light particles, necessitate quantum corrections.</p>
+                <p class="mb-4">This has profound implications for drug design: inhibitors could be optimized not just for shape complementarity but for altering tunneling probability. If we can design a molecule that prevents the enzyme from achieving the "tunneling ready" distance, we can shut down the reaction even if the inhibitor doesn't bind perfectly tightly in the classical sense. Such strategies remain speculative but open unprecedented avenues for rational enzyme engineering.</p>
+                <p class="mb-4">Ultimately, integrating quantum chemistry into enzymology resolves longstanding rate discrepancies and guides next-generation catalyst design. It moves the field from ball-and-stick models to probabilistic wavefunctions. The future of biocatalysis may lie in exploiting, rather than ignoring, the quantum-classical boundary.</p>
+            `,
+            C2: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage C2: Machine Learning for Drug Design</h3>
+                <p class="mb-4">Deep generative models, particularly graph neural networks (GNNs), now design novel drug candidates by learning chemical structure-activity relationships from vast molecular datasets, accelerating discovery timelines from years to months. Traditional discovery relies on high-throughput screening of physical libraries or human intuition, both of which are limited in scope. AI can hallucinate entirely new molecules that have never existed. However, these models' "black-box" nature raises concerns about synthesizability, toxicity prediction, and regulatory acceptance.</p>
+                <p class="mb-4">GNNs represent molecules as graphs, where atoms are nodes and bonds are edges, enabling direct prediction of properties like binding affinity and ADMET (absorption, distribution, metabolism, excretion, toxicity). This allows the computer to "see" the molecule as a mathematical object with connectivity, rather than just a string of text. This representation captures topological features invisible to traditional SMILES-string methods.</p>
+                <p class="mb-4">Reinforcement learning further optimizes generated molecules by rewarding structures that satisfy multiparameter objectives: high potency, low off-target binding, and synthetic accessibility. It works like training a dog; if the AI generates a good molecule, it gets a digital "treat." Over millions of iterations, it learns the rules of medicinal chemistry. The reward function thus guides the model toward drug-like chemical space iteratively.</p>
+                <p class="mb-4">Despite successes, generated molecules often contain synthetically intractable scaffolds or reactive functional groups that chemists cannot manufacture economically. An AI might suggest a molecule that is perfect in theory but would require a 50-step synthesis using explosive reagents. Integrating retrosynthesis prediction models like Monte Carlo tree search mitigates this by scoring synthetic feasibility in real time.</p>
+                <p class="mb-4">Toxicity prediction remains problematic because training data reflects historical biases toward well-studied compounds, underrepresenting novel chemotypes. If the AI ventures too far into the unknown "chemical universe," its predictions become unreliable because it has no reference points. This bias leads models to confidently predict properties for unprecedented structures, a dangerous extrapolation.</p>
+                <p class="mb-4">Regulatory agencies now demand "explainable AI" (XAI) to rationalize why a model prioritized specific molecular features, complicating approval of purely computational discoveries. A doctor or regulator needs to know *why* the AI thinks a drug is safe, not just *that* it thinks so. This necessitates embedding chemical domain knowledge into model architectures, sacrificing some generative power for interpretability.</p>
+                <p class="mb-4">Clinical validation ultimately determines success; AI-designed molecules must still undergo the same rigorous trials as traditionally discovered drugs. No matter how smart the algorithm, biology is infinitely complex and often surprises us. Early candidates have entered Phase I trials, offering the first real-world test of this paradigm shift.</p>
+                <p class="mb-4">Ultimately, human-AI collaboration, where chemists guide generative models with expert intuition, may outperform either alone. The chemist provides the creativity and the sanity check; the AI provides the computational brute force and pattern recognition. The future of drug discovery thus lies not in replacing chemists but in augmenting them with unprecedented computational creativity.</p>
+            `,
+            D1: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage D1: Clinical Trial Data Analysis</h3>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <!-- Graph 1: Kaplan-Meier -->
+                    <div class="p-2 bg-white border border-gray-300 shadow-inner">
+                        <svg viewBox="0 0 300 200" class="w-full h-auto">
+                            <!-- Title -->
+                            <text x="150" y="15" text-anchor="middle" font-size="10" font-weight="bold">5-Year Survival (K-M Curve)</text>
+                            <!-- Axes -->
+                            <line x1="30" y1="180" x2="280" y2="180" stroke="black" stroke-width="1"/>
+                            <line x1="30" y1="180" x2="30" y2="30" stroke="black" stroke-width="1"/>
+                            <!-- Labels -->
+                            <text x="150" y="195" font-size="9">Years (0-5)</text>
+                            <text x="10" y="100" font-size="9" transform="rotate(-90 15,100)">Survival %</text>
+                            <!-- Data Lines (Stepped) -->
+                            <!-- Placebo: Drops to 40% -->
+                            <path d="M30,30 L80,30 L80,80 L130,80 L130,120 L180,120 L180,140 L230,140 L230,150 L280,150" fill="none" stroke="gray" stroke-width="2" stroke-dasharray="4"/>
+                            <!-- Std Care: Drops to 65% -->
+                            <path d="M30,30 L80,30 L80,50 L130,50 L130,70 L180,70 L180,90 L230,90 L230,100 L280,100" fill="none" stroke="blue" stroke-width="2"/>
+                            <!-- AI Drug: Drops to 80% -->
+                            <path d="M30,30 L80,30 L80,40 L130,40 L130,50 L180,50 L180,60 L230,60 L230,70 L280,70" fill="none" stroke="red" stroke-width="2"/>
+                            <!-- Legend -->
+                            <text x="200" y="40" font-size="8" fill="red">AI Drug (80%)</text>
+                            <text x="200" y="50" font-size="8" fill="blue">Std Care (65%)</text>
+                            <text x="200" y="60" font-size="8" fill="gray">Placebo (40%)</text>
+                        </svg>
+                    </div>
+                    <!-- Graph 2: Bar Chart -->
+                    <div class="p-2 bg-white border border-gray-300 shadow-inner">
+                        <svg viewBox="0 0 300 200" class="w-full h-auto">
+                            <!-- Title -->
+                            <text x="150" y="15" text-anchor="middle" font-size="10" font-weight="bold">Adverse Events (%)</text>
+                             <!-- Axes -->
+                            <line x1="30" y1="180" x2="280" y2="180" stroke="black" stroke-width="1"/>
+                            <line x1="30" y1="180" x2="30" y2="30" stroke="black" stroke-width="1"/>
+                            <!-- Data Bars -->
+                            <!-- CV: AI (Low), Std (High) -->
+                            <rect x="50" y="150" width="20" height="30" fill="red" opacity="0.8"/> <!-- AI 10% -->
+                            <rect x="75" y="120" width="20" height="60" fill="blue" opacity="0.8"/> <!-- Std 20% -->
+                            <text x="62" y="190" font-size="8" text-anchor="middle">Cardio</text>
+
+                            <!-- Liver: AI (High), Std (Low) -->
+                            <rect x="130" y="140" width="20" height="40" fill="red" opacity="0.8"/> <!-- AI 12% -->
+                            <rect x="155" y="160" width="20" height="20" fill="blue" opacity="0.8"/> <!-- Std 7% -->
+                            <text x="142" y="190" font-size="8" text-anchor="middle">Liver</text>
+
+                            <!-- Renal: Equal -->
+                            <rect x="210" y="165" width="20" height="15" fill="red" opacity="0.8"/>
+                            <rect x="235" y="165" width="20" height="15" fill="blue" opacity="0.8"/>
+                            <text x="222" y="190" font-size="8" text-anchor="middle">Renal</text>
+                            
+                            <!-- Legend -->
+                            <rect x="200" y="20" width="10" height="10" fill="red" opacity="0.8"/> <text x="215" y="28" font-size="8">AI Drug</text>
+                            <rect x="200" y="35" width="10" height="10" fill="blue" opacity="0.8"/> <text x="215" y="43" font-size="8">Standard</text>
+                        </svg>
+                    </div>
+                </div>
+                <p class="mb-4">The phase III trial results demonstrate that the AI-designed molecule X-147 significantly improves 5-year survival in metastatic colorectal cancer compared to both standard care and placebo. For decades, the standard of care has yielded only incremental improvements. X-147, selected for its unique binding affinity to mutant proteins, represents a breakthrough. However, this efficacy comes with a nuanced safety profile that warrants careful patient selection.</p>
+                <p class="mb-4">Kaplan-Meier analysis reveals a hazard ratio of 0.42, indicating a 58% reduction in death risk for X-147 recipients. The curves separate early, within the first 6 months, and the gap widens over time, suggesting a durable response. Median overall survival extended from 18 months (placebo) to 34 months, a clinically meaningful gain.</p>
+                <p class="mb-4">Subgroup analysis shows amplified benefit in patients with KRAS wild-type tumors, where survival reached 42 months. The drug appears to target the native protein pathway more effectively than the mutated forms. Conversely, KRAS-mutant patients showed minimal improvement, suggesting biomarker-driven prescribing is essential.</p>
+                <p class="mb-4">Safety data reveal increased grade 3-4 hepatotoxicity in the X-147 arm (12% vs. 7% standard care), likely due to off-target CYP3A4 inhibition. While the cardiovascular profile was superior, the liver enzymes spiked in a significant minority of patients. This necessitates weekly liver function monitoring during the first 12 weeks of therapy.</p>
+                <p class="mb-4">Overall, the risk-benefit profile favors X-147 for KRAS wild-type patients with normal hepatic function. The trade-off between liver risk and survival gain is acceptable given the lethality of the disease. Regulatory approval appears imminent pending confirmation of biomarker-specific efficacy in a follow-up trial.</p>
+            `,
+            E1: `
+                <h3 class="font-bold text-xl mb-4 text-red-900">Passage E1: Mitochondrial Dysfunction in Degenerative Disease (Reference Hell)</h3>
+                <p class="mb-4">Mitochondrial dysfunction sits at the nexus of neurodegeneration, metabolic syndrome, and aging, yet its causal role versus secondary consequence remains fiercely debated. Is the failing mitochondrion the arsonist starting the fire, or merely a victim burning in the flames of cellular pathology? Resolving this ambiguity is critical because it determines whether targeting mitochondria is therapeutic or futile.</p>
+                <p class="mb-4">These organelles produce ATP through oxidative phosphorylation, but this process also generates reactive oxygen species (ROS) that damage their own DNA and proteins. Unlike the nucleus, mitochondria lack robust DNA repair mechanisms. This self-inflicted damage accumulates over decades, contributing to age-related decline.</p>
+                <p class="mb-4">In Alzheimer's disease, amyloid-beta oligomers disrupt the electron transport chain, reducing ATP output and elevating ROS. These toxic protein aggregates physically jam the cellular machinery. They also impair mitochondrial transport along axons, starving synapses of energy and causing cognitive deficits.</p>
+                <p class="mb-4">Parkinson's patients carry mutations in PINK1 and Parkin, proteins that tag damaged mitochondria for autophagic degradation. In a healthy cell, these proteins act as quality control inspectors. Without them, dysfunctional mitochondria persist, releasing pro-apoptotic factors that kill dopaminergic neurons.</p>
+                <p class="mb-4">These findings suggest a direct pathogenic role, yet critics argue mitochondrial defects are downstream consequences of earlier pathological events. They posit that the protein aggregation happens first, damaging otherwise healthy organelles. They point to evidence that clearing amyloid-beta or alpha-synuclein aggregates restores mitochondrial function, implying it is secondary.</p>
+                <p class="mb-4">However, experiments where mitochondrial dysfunction is induced genetically (via POLG mutations) produce neurodegenerative phenotypes without protein aggregation. In these models, the DNA polymerase is broken, causing purely mitochondrial errors. This suggests mitochondria can initiate disease, not merely participate secondarily.</p>
+                <p class="mb-4">Therapeutically, boosting mitochondrial biogenesis through PGC-1α activation shows promise in animal models of multiple diseases. By forcing the cell to make more mitochondria, the energetic deficit is bridged. It enhances clearance of defective organelles while replacing them with functional ones.</p>
+                <p class="mb-4">Yet human trials of such activators have failed, likely because upregulating biogenesis in already-compromised systems exacerbates metabolic stress. Trying to run a factory faster when the machinery is broken may just cause an explosion. It also increases ROS production transiently, overwhelming antioxidant capacity.</p>
+                <p class="mb-4">Alternative strategies target ROS directly using mitochondria-specific antioxidants like MitoQ. These molecules are designed to penetrate the double membrane. These accumulate in mitochondria due to their positive charge, theoretically offering targeted protection.</p>
+                <p class="mb-4">Unfortunately, they also interfere with redox signaling pathways essential for normal cellular function. ROS are not just toxins; they are also signals. This interference produces off-target effects that limit their therapeutic window.</p>
+                <p class="mb-4">Ultimately, the question may not be whether mitochondria are cause or effect, but rather a self-amplifying loop where dysfunction and pathology feed each other. The arrow of causality points in both directions. Breaking this loop at any point could be beneficial, requiring patient-specific intervention points.</p>
+                <p class="mb-4">Precision medicine approaches identifying individual mitochondrial vulnerabilities may succeed where blunt-force strategies have failed. Not all mitochondrial failure is the same. These will genotype mitochondrial haplogroups, assess biogenesis capacity, and measure ROS handling before selecting therapy.</p>
+            `
+        };
+
+        const questions = [
+            // A1
+            { pid: 'A1', id: 1, type: 'S', q: "(Main Idea) The passage's primary argument is that:", options: ["scRNA-seq technology is too expensive for clinical use", "Tumor heterogeneity undermines current therapy paradigms and requires single-cell resolution strategies", "Melanoma is uniquely resistant to all treatments", "Immune evasion is the only mechanism of therapy resistance"], ans: 1 },
+            { pid: 'A1', id: 2, type: 'T', q: "(Inference - Timing-Trap) The author implies that 'cured' cancer patients relapse because:", options: ["Their immune systems are permanently damaged", "Rare stem cells evade detection by bulk sequencing methods", "They discontinue medication too early", "scRNA-seq technology is unreliable"], ans: 1 },
+            { pid: 'A1', id: 3, type: 'R', q: "In Paragraph 3, 'This resolution' refers to:", options: ["The ability to detect rare stem cells", "Individual cellular transcriptional profiles", "Standard diagnostic assays", "Developmental trajectories"], ans: 1 },
+            { pid: 'A1', id: 4, type: 'R', q: "In Paragraph 5, 'Such plasticity' refers back to:", options: ["Genetic encoding of surface antigens", "Epigenetically regulated phenotypic switching", "T-cell detection thresholds", "The tumor microenvironment"], ans: 1 },
+            { pid: 'A1', id: 5, type: 'V', q: "'Subclonal architecture' (Para 8) most nearly means:", options: ["The physical size of tumor cells", "The hierarchical structure of tumor cell subpopulations", "The DNA sequence of the entire tumor", "The hospital building where treatment occurs"], ans: 1 },
+            { pid: 'A1', id: 6, type: 'S', q: "The relationship between Paragraph 4 and Paragraph 6 is:", options: ["Paragraph 4 presents a problem; Paragraph 6 offers a solution", "Paragraph 4 identifies a cell population; Paragraph 6 explains its spatial protection mechanism", "Paragraph 4 discusses genetics; Paragraph 6 discusses pharmacology", "They are unrelated paragraphs that should be in different passages"], ans: 1 },
+            { pid: 'A1', id: 7, type: 'G', q: "Paragraphs 2 and 8 together suggest that:", options: ["Current diagnostics are sufficient for clinical needs", "Undetectable cell populations drive treatment failure", "scRNA-seq has no clinical value", "Tumors are genetically uniform"], ans: 1 },
+            { pid: 'A1', id: 8, type: 'G', q: "(Tone) The author's attitude toward current clinical trial designs is:", options: ["Strongly supportive", "Critically skeptical", "Indifferent", "Confused"], ans: 1 },
+            { pid: 'A1', id: 9, type: 'R', q: "In Paragraph 7, 'They therefore fail' – 'They' refers to:", options: ["Dormant cell populations", "Sequential therapy approaches", "Current trial designs", "Long-term relapse prevention metrics"], ans: 2 },
+            { pid: 'A1', id: 10, type: 'V', q: "'Intratumoral heterogeneity' (Para 1) means:", options: ["Variation in tumor size", "Genetic and functional diversity within a single tumor", "Differences between patients", "Uneven drug distribution"], ans: 1 },
+
+            // A2
+            { pid: 'A2', id: 11, type: 'S', q: "(Main Idea) The passage argues that:", options: ["All gene editing should be banned globally", "Regulatory distinctions between germline and somatic editing are justified but need refinement", "The He Jiankui scandal was beneficial for science", "Somatic therapy is completely risk-free"], ans: 1 },
+            { pid: 'A2', id: 12, type: 'R', q: "In Paragraph 2, 'This permanence' refers to:", options: ["Regulatory moratoriums", "Heritability across all future descendants", "Ethical considerations", "Somatic therapy's effects"], ans: 1 },
+            { pid: 'A2', id: 13, type: 'R', q: "In Paragraph 5, 'Such requirements' refers to:", options: ["Decades of preclinical safety data", "Rapid technological evolution", "De facto bans", "Legitimate research"], ans: 0 },
+            { pid: 'A2', id: 14, type: 'V', q: "'Regulatory arbitrage' (Para 8) means:", options: ["Exploiting regulatory differences between jurisdictions", "Fair application of laws", "Arbitrary decision-making", "International cooperation"], ans: 0 },
+            { pid: 'A2', id: 15, type: 'G', q: "(Inference) The author implies that current germline moratoriums:", options: ["Are perfectly calibrated to risk", "May block therapies for fatal monogenic diseases", "Have unanimous international support", "Are unnecessary because germline editing is impossible"], ans: 1 },
+            { pid: 'A2', id: 16, type: 'S', q: "Paragraph 6 functions as:", options: ["A counterexample to the argument in Paragraph 5", "An unrelated tangent about eye disease", "Supporting evidence for germline editing", "A summary of the entire passage"], ans: 0 },
+            { pid: 'A2', id: 17, type: 'G', q: "(Synthesis) Paragraphs 4 and 9 together suggest:", options: ["Scandals always improve regulation", "Nuanced frameworks can prevent ethical paralysis while allowing legitimate research", "All gene editing is enhancement, not therapy", "The UK has superior ethics to the US"], ans: 1 },
+            { pid: 'A2', id: 18, type: 'R', q: "In Paragraph 9, 'such nuance' refers to:", options: ["Therapeutic vs. enhancement distinctions", "Complete prohibition", "International harmonization", "The He Jiankui scandal"], ans: 0 },
+            { pid: 'A2', id: 19, type: 'G', q: "(Tone) The author's view on regulatory fragmentation is:", options: ["Approving", "Critical", "Indifferent", "Amused"], ans: 1 },
+            { pid: 'A2', id: 20, type: 'V', q: "'Eugenic applications' (Para 2) implies:", options: ["Medical therapy for disease", "Selective breeding for 'desirable' traits", "Random genetic changes", "Somatic cell treatment"], ans: 1 },
+
+            // B1
+            { pid: 'B1', id: 21, type: 'S', q: "(Main Idea) The passage argues that:", options: ["Inflammation after MI is purely destructive", "Post-MI inflammation and remodeling form a self-reinforcing cycle requiring precise therapeutic modulation", "All anti-inflammatory drugs are harmful", "Cardiac remodeling is independent of inflammation"], ans: 1 },
+            { pid: 'B1', id: 22, type: 'R', q: "In Paragraph 1, 'this vicious cycle' refers to:", options: ["The process of writing scientific papers", "Bidirectional amplification between inflammation and remodeling", "Heart failure itself", "Clinical trial design"], ans: 1 },
+            { pid: 'B1', id: 23, type: 'R', q: "In Paragraph 3, 'This degradation' refers to:", options: ["ROS and proteases degrading extracellular matrix", "Neutrophil recruitment", "HMGB1 release", "Ventricular rupture"], ans: 0 },
+            { pid: 'B1', id: 24, type: 'R', q: "In Paragraph 5, 'This transition' refers to:", options: ["Fibroblast activation", "M1 to M2 macrophage polarization", "TGF-β secretion", "Collagen deposition"], ans: 1 },
+            { pid: 'B1', id: 25, type: 'V', q: "'Adverse remodeling' (Para 1) means:", options: ["Beneficial cardiac repair", "Pathological structural changes impairing function", "Surgical reconstruction", "Normal wound healing"], ans: 1 },
+            { pid: 'B1', id: 26, type: 'S', q: "The relationship between Paragraph 4 and Paragraph 5 is:", options: ["Contrast: M1 vs. M2 macrophages", "Sequence: M2 polarization → fibroblast activation → scar formation", "Cause: Macrophages cause ventricular rupture", "Unrelated topics"], ans: 1 },
+            { pid: 'B1', id: 27, type: 'G', q: "(Synthesis) Paragraphs 3 and 7 together suggest:", options: ["Degrading extracellular matrix is always beneficial", "Therapeutic intervention must balance necessary and harmful aspects of inflammation", "All drugs should be avoided post-MI", "ROS are never damaging"], ans: 1 },
+            { pid: 'B1', id: 28, type: 'G', q: "(Inference) The author implies that current RAAS inhibitors:", options: ["Directly target M2 macrophages", "Indirectly modulate inflammation but are non-specific", "Should be discontinued post-MI", "Have no effect on remodeling"], ans: 1 },
+            { pid: 'B1', id: 29, type: 'R', q: "In Paragraph 8, 'this balance' refers to:", options: ["The balance between inflammation and healing", "The cost of precision medicine", "The number of clinical trials", "The severity of the infarction"], ans: 0 },
+            { pid: 'B1', id: 30, type: 'V', q: "'Therapeutic tightrope' (Para 7) metaphorically means:", options: ["A simple treatment decision", "A dangerous balance between benefit and harm", "A circus performance", "A standardized protocol"], ans: 1 },
+
+            // B2
+            { pid: 'B2', id: 31, type: 'S', q: "(Main Idea) The passage explains:", options: ["Why all hypertension is untreatable", "How integrated neuroendocrine feedback loops regulate blood pressure and how their dysregulation causes disease", "The anatomy of the brain only", "That diuretics are the only effective treatment"], ans: 1 },
+            { pid: 'B2', id: 32, type: 'R', q: "In Paragraph 1, 'this narrow physiological range' refers to:", options: ["The range of baroreceptor sensitivity", "Normal blood pressure variation", "Renal perfusion status", "Sympathetic outflow levels"], ans: 1 },
+            { pid: 'B2', id: 33, type: 'R', q: "In Paragraph 3, 'This reflex' refers to:", options: ["RVLM activation increasing HR/contractility/vascular tone", "Baroreceptor signal transmission", "NTS inhibition", "Hypotension detection"], ans: 0 },
+            { pid: 'B2', id: 34, type: 'R', q: "In Paragraph 6, 'This baroreceptor resetting' refers to:", options: ["The upward shift in operating range due to chronic hypertension", "Normal baroreceptor function", "Acute compensation mechanisms", "RAAS activation"], ans: 0 },
+            { pid: 'B2', id: 35, type: 'V', q: "'Orthostatic hypotension' (Para 1) means:", options: ["High blood pressure when standing", "Drop in blood pressure upon standing", "Irregular heartbeat", "Kidney failure"], ans: 1 },
+            { pid: 'B2', id: 36, type: 'S', q: "Paragraphs 2-4 collectively describe:", options: ["Three separate, unrelated reflexes", "A sequential cascade: baroreceptor → sympathetic → RAAS activation", "Only parasympathetic effects", "A random collection of hormones"], ans: 1 },
+            { pid: 'B2', id: 37, type: 'G', q: "(Inference) The author implies that chronic stress:", options: ["Lowers blood pressure", "Exacerbates hypertension via HPA axis crosstalk", "Has no cardiovascular effect", "Resets baroreceptors downward"], ans: 1 },
+            { pid: 'B2', id: 38, type: 'G', q: "(Synthesis) Paragraphs 5 and 8 together demonstrate:", options: ["RAAS is unimportant in hypertension", "Drugs must target multiple redundant pathways for effectiveness", "Diuretics are harmful", "ACE inhibitors are the only necessary medication"], ans: 1 },
+            { pid: 'B2', id: 39, type: 'R', q: "In Paragraph 9, 'this narrow physiological range' refers back to:", options: ["The opening sentence of Paragraph 1", "Patient-specific pathways", "Polypharmacy approaches", "Treatment resistance"], ans: 0 },
+            { pid: 'B2', id: 40, type: 'V', q: "'Polypharmacy' (Para 9) means:", options: ["Using a single drug", "Using multiple drugs simultaneously", "Surgical treatment", "No treatment"], ans: 1 },
+
+            // C1
+            { pid: 'C1', id: 41, type: 'S', q: "(Main Idea) The passage argues:", options: ["All enzyme reactions are purely classical", "Quantum tunneling fundamentally explains extreme enzymatic rate accelerations", "Drug design should ignore quantum effects", "Temperature is irrelevant to all chemistry"], ans: 1 },
+            { pid: 'C1', id: 42, type: 'V', q: "'Kinetic isotope effects' (Para 2) are:", options: ["Changes in reaction rates when atoms are replaced by isotopes", "The speed of isotope decay", "Graphical plots of temperature", "Types of drug side effects"], ans: 0 },
+            { pid: 'C1', id: 43, type: 'G', q: "(Inference - Numerical) Classical KIE limits ~7, but soybean lipoxygenase KIE >80 suggests:", options: ["The experiment was flawed", "Quantum tunneling is occurring", "Temperature was too high", "The enzyme is inactive"], ans: 1 },
+            { pid: 'C1', id: 44, type: 'R', q: "In Paragraph 4, 'This compression' refers to:", options: ["Wavefunction overlap", "Donor-acceptor distance <0.3 Å", "Hydrogen-bonding networks", "The catalytic cycle"], ans: 1 },
+            { pid: 'C1', id: 45, type: 'S', q: "Paragraph 6 serves as:", options: ["Unanimous support for quantum theory", "A concession to critics while defending the main argument", "A complete refutation of the passage's thesis", "Irrelevant filler"], ans: 1 },
+            { pid: 'C1', id: 46, type: 'V', q: "'Stochastically' (Para 5) means:", options: ["Randomly/probabilistically", "Always predictably", "With absolute certainty", "Slowly"], ans: 0 },
+            { pid: 'C1', id: 47, type: 'G', q: "(Synthesis) Paragraphs 3, 4, and 5 together explain:", options: ["Only experimental methods", "The multi-scale mechanism: experimental evidence → molecular environment → protein dynamics", "Why quantum theory is wrong", "Drug side effects"], ans: 1 },
+            { pid: 'C1', id: 48, type: 'G', q: "(Inference) The author implies quantum-based drug design is:", options: ["Currently standard practice", "Speculative but promising", "Impossible", "Harmful"], ans: 1 },
+            { pid: 'C1', id: 49, type: 'R', q: "In Paragraph 7, 'such strategies' refers to:", options: ["Inhibitors altering tunneling probability", "Classical dynamics explanations", "Quantum corrections", "Rational enzyme engineering"], ans: 0 },
+
+            // C2
+            { pid: 'C2', id: 50, type: 'S', q: "(Main Idea) The passage discusses:", options: ["Why AI will replace all chemists", "The promise and limitations of deep generative models in drug discovery", "Only the dangers of AI", "The history of chemistry"], ans: 1 },
+            { pid: 'C2', id: 51, type: 'V', q: "'ADMET' (Para 2) refers to:", options: ["A type of chemical bond", "Pharmacokinetic/toxicological properties", "A database name", "A government agency"], ans: 1 },
+            { pid: 'C2', id: 52, type: 'R', q: "In Paragraph 3, 'The reward function' refers to:", options: ["Punishing bad molecules", "Guiding RL toward drug-like properties", "A mathematical equation only", "Human chemist input"], ans: 1 },
+            { pid: 'C2', id: 53, type: 'S', q: "Paragraph 4's role is to:", options: ["Celebrate AI's perfection", "Identify a limitation (synthetic intractability) and propose a solution", "Criticize chemists", "Ignore feasibility"], ans: 1 },
+            { pid: 'C2', id: 54, type: 'G', q: "(Inference) The author suggests toxicity prediction is risky because:", options: ["AI is always wrong", "Training bias leads to overconfidence in novel structures", "All molecules are toxic", "Regulators are too strict"], ans: 1 },
+            { pid: 'C2', id: 55, type: 'V', q: "'Explainable AI' (Para 6) is:", options: ["AI that works without explanation", "Models providing interpretable reasoning for predictions", "Impossible to achieve", "A legal requirement only for drugs"], ans: 1 },
+            { pid: 'C2', id: 56, type: 'G', q: "(Synthesis) Paragraphs 5 and 6 together show:", options: ["AI is perfect and needs no improvement", "Technical limitations (bias) and regulatory demands (XAI) constrain pure AI approaches", "All drugs should be banned", "Chemists are no longer needed"], ans: 1 },
+            { pid: 'C2', id: 57, type: 'G', q: "(Inference) The author implies human-AI collaboration is:", options: ["Inferior to AI alone", "The most promising path forward", "Unnecessary", "Already obsolete"], ans: 1 },
+            { pid: 'C2', id: 58, type: 'R', q: "In Paragraph 8, 'either alone' refers to:", options: ["Either AI or human chemists working independently", "Either success or failure", "Either drugs or diseases", "Either graphs or SMILES"], ans: 0 },
+
+            // D1 Visuals
+            { pid: 'D1', id: 59, type: 'V', q: "(Visual) According to Graph 1, the approximate 3-year survival for AI Drug is:", options: ["40%", "65%", "75%", "90%"], ans: 2 },
+            { pid: 'D1', id: 60, type: 'V', q: "(Visual) The hazard ratio of 0.42 means:", options: ["42% increased risk of death", "58% reduction in death risk", "No difference between groups", "42% of patients survived"], ans: 1 },
+            { pid: 'D1', id: 61, type: 'G', q: "(Synthesis) Paragraph 3 explains the survival curve differentiation by:", options: ["Random chance", "KRAS mutation status as a predictive biomarker", "Liver toxicity", "Patient age"], ans: 1 },
+            { pid: 'D1', id: 62, type: 'V', q: "(Visual) Graph 2 shows AI Drug has:", options: ["Lower toxicity in all categories", "Higher liver toxicity but lower cardiovascular events", "Higher toxicity in all categories", "No toxicity data"], ans: 1 },
+            { pid: 'D1', id: 63, type: 'R', q: "In Paragraph 4, 'This necessitates' refers to:", options: ["The survival benefit", "Increased hepatotoxicity requiring monitoring", "KRAS mutation status", "Placebo comparison"], ans: 1 },
+            { pid: 'D1', id: 64, type: 'G', q: "(Inference) The author suggests X-147 should be prescribed:", options: ["To all colorectal cancer patients", "Only to KRAS wild-type patients with normal liver function", "Only to KRAS-mutant patients", "Only as placebo"], ans: 1 },
+            { pid: 'D1', id: 65, type: 'T', q: "(Critical Thinking - Timing Trap) A drug with HR=0.42 but 20% hepatotoxicity would be:", options: ["Always superior to standard care", "Requires risk-benefit analysis based on individual patient factors", "Unsafe for any use", "Immediately approved without conditions"], ans: 1 },
+            { pid: 'D1', id: 66, type: 'G', q: "(Visual Synthesis) The combination of Graphs 1 and 2 suggests:", options: ["Efficacy and safety are perfectly correlated", "Improved survival may involve trade-offs in specific toxicity profiles", "Placebo is the best option", "AI-designed drugs are always unsafe"], ans: 1 },
+            { pid: 'D1', id: 67, type: 'S', q: "Paragraph 5's function is to:", options: ["Introduce a new topic", "Summarize risk-benefit and future outlook", "Criticize the FDA", "Demand immediate approval"], ans: 1 },
+            { pid: 'D1', id: 68, type: 'V', q: "'Hepatotoxicity' means:", options: ["Kidney damage", "Liver damage", "Heart damage", "Brain damage"], ans: 1 },
+
+            // E1 Reference Hell
+            { pid: 'E1', id: 69, type: 'R', q: "In Paragraph 2, 'This process' refers to:", options: ["Aging", "Oxidative phosphorylation", "ROS damage", "ATP production"], ans: 1 },
+            { pid: 'E1', id: 70, type: 'R', q: "In Paragraph 3, 'They' refers to:", options: ["Amyloid-beta oligomers", "Synapses", "Mitochondria", "Axons"], ans: 0 },
+            { pid: 'E1', id: 71, type: 'R', q: "In Paragraph 4, 'them' refers to:", options: ["Dopaminergic neurons", "Dysfunctional mitochondria", "PINK1 and Parkin proteins", "Pro-apoptotic factors"], ans: 2 },
+            { pid: 'E1', id: 72, type: 'R', q: "In Paragraph 5, 'These findings' refers to:", options: ["The debate about causal vs. secondary roles", "Findings from Paragraphs 3-4 about mitochondrial disruption", "Evidence of aggregate clearance", "The concept of futility"], ans: 1 },
+            { pid: 'E1', id: 73, type: 'R', q: "In Paragraph 5, 'They point' – 'They' refers to:", options: ["Proponents of the secondary consequence view", "Mitochondria", "Dopaminergic neurons", "PGC-1α activators"], ans: 0 },
+            { pid: 'E1', id: 74, type: 'R', q: "In Paragraph 5, 'it is secondary' – 'it' refers to:", options: ["Mitochondrial function", "Aggregate clearance", "The pathological event", "Therapeutic targeting"], ans: 0 },
+            { pid: 'E1', id: 75, type: 'R', q: "In Paragraph 6, 'This suggests' – 'This' refers to:", options: ["POLG mutation experiments", "The fact that alpha-synuclein aggregates are toxic", "The debate itself", "Animal models"], ans: 0 },
+            { pid: 'E1', id: 76, type: 'R', q: "In Paragraph 7, 'It enhances' – 'It' refers to:", options: ["Mitochondrial biogenesis", "PGC-1α activation", "POLG mutations", "Animal models"], ans: 1 },
+            { pid: 'E1', id: 77, type: 'R', q: "In Paragraph 8, 'It also increases' – 'It' refers to:", options: ["Human trials failing", "Upregulating biogenesis", "ROS production", "Antioxidant capacity"], ans: 1 },
+            { pid: 'E1', id: 78, type: 'R', q: "In Paragraph 9, 'These accumulate' – 'These' refers to:", options: ["Mitochondria", "Mitochondria-specific antioxidants like MitoQ", "Positive charges", "Redox signaling pathways"], ans: 1 },
+            { pid: 'E1', id: 79, type: 'R', q: "In Paragraph 10, 'This interference' refers to:", options: ["Targeting ROS directly", "Interference with redox signaling by antioxidants", "The therapeutic window", "Off-target effects"], ans: 1 },
+            { pid: 'E1', id: 80, type: 'S', q: "(Main Idea - Ultimate Synthesis) The passage's conclusion is that:", options: ["Mitochondrial targeting is always futile", "Mitochondria are definitively the primary cause of all degenerative disease", "A precision approach targeting individual mitochondrial vulnerabilities may break self-amplifying dysfunction loops", "All patients should receive the same mitochondrial therapy"], ans: 2 }
+        ];
+
+        // --- STATE & ENGINE ---
+        let currentQuestionIndex = 0;
+        let totalTimeSeconds = 90 * 60; // 90 mins
+        let userAnswers = {};
+        let totalTimerInterval;
+        let studentName = "";
+        let studentId = "";
+
+        function startExam() {
+            studentName = document.getElementById('student-name').value;
+            studentId = document.getElementById('student-id').value;
+            if(!studentName || !studentId) { alert("Please identify yourself."); return; }
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('exam-screen').classList.remove('hidden');
+            document.getElementById('display-name').innerText = studentName;
+            startTotalTimer();
+            loadQuestion(0);
+        }
+
+        function startTotalTimer() {
+            totalTimerInterval = setInterval(() => {
+                totalTimeSeconds--;
+                const mins = Math.floor(totalTimeSeconds / 60);
+                const secs = totalTimeSeconds % 60;
+                document.getElementById('total-timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if(totalTimeSeconds <= 0) finishExam();
+            }, 1000);
+        }
+
+        function loadQuestion(index) {
+            if (index >= questions.length) { finishExam(); return; }
+            currentQuestionIndex = index;
+            const qData = questions[index];
+            document.getElementById('passage-container').innerHTML = passages[qData.pid];
+            document.getElementById('passage-container').parentElement.scrollTop = 0;
+            document.getElementById('question-category').innerText = `Type: ${getTypeLabel(qData.type)}`;
+            document.getElementById('q-num').innerText = index + 1;
+            document.getElementById('question-text').innerHTML = qData.q;
+            
+            document.getElementById('options-container').innerHTML = qData.options.map((opt, i) => `
+                <div class="flex items-center">
+                    <input type="radio" name="q_option" id="opt_${i}" value="${i}" class="hidden option-input">
+                    <label for="opt_${i}" class="w-full p-4 rounded border border-gray-300 cursor-pointer bg-white shadow-sm hover:bg-gray-50 transition font-serif text-lg flex items-center">
+                        <span class="w-8 h-8 rounded-full border border-gray-400 flex items-center justify-center mr-4 font-bold text-sm bg-gray-100">${String.fromCharCode(65+i)}</span>
+                        ${opt}
+                    </label>
+                </div>
+            `).join('');
+
+            // Update Progress
+            const progress = ((index) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function nextQuestion() {
+            const selected = document.querySelector('input[name="q_option"]:checked');
+            userAnswers[currentQuestionIndex] = selected ? parseInt(selected.value) : -1;
+            loadQuestion(currentQuestionIndex + 1);
+        }
+
+        function submitEarly() {
+            if(confirm("Confirm Submission? This is a Hell Week sim; persistence is key.")) {
+                nextQuestion(); // Save current
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(totalTimerInterval);
+            document.getElementById('exam-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            generateReport();
+        }
+
+        function getTypeLabel(code) {
+            const map = { 'S': 'Structure', 'V': 'Vocab', 'R': 'Reference', 'G': 'Grammar/Inference', 'T': 'Timing Trap' };
+            return map[code] || 'General';
+        }
+
+        function generateReport() {
+            document.getElementById('report-name').innerText = studentName;
+            document.getElementById('report-id').innerText = studentId;
+            document.getElementById('report-date').innerText = new Date().toLocaleDateString();
+
+            let score = 0;
+            let stats = {
+                'S': { t:0, c:0, l:"Structure" },
+                'V': { t:0, c:0, l:"Visual/Vocab" },
+                'R': { t:0, c:0, l:"Reference Hell" },
+                'G': { t:0, c:0, l:"Inference" },
+                'T': { t:0, c:0, l:"Timing Traps" }
+            };
+
+            questions.forEach((q, idx) => {
+                let t = q.type;
+                if(!stats[t]) t = 'G'; // Fallback
+                stats[t].t++;
+                if (userAnswers[idx] === q.ans) {
+                    score++;
+                    stats[t].c++;
+                }
+            });
+
+            const pct = Math.round((score / questions.length) * 100);
+            document.getElementById('score-val').innerText = pct;
+            
+            let grade = "";
+            if(pct >= 80) grade = "SURVIVOR (Distinction)";
+            else if(pct >= 65) grade = "RESILIENT (Pass)";
+            else grade = "TERMINATED (Fail)";
+            document.getElementById('score-grade').innerText = grade;
+            if(pct < 65) document.getElementById('score-grade').className = "text-sm font-bold text-red-600";
+            else document.getElementById('score-grade').className = "text-sm font-bold text-green-700";
+
+            document.getElementById('analytics-grid').innerHTML = Object.keys(stats).map(k => {
+                const s = stats[k];
+                if(s.t === 0) return '';
+                const p = Math.round((s.c/s.t)*100);
+                return `
+                    <div class="border p-3 rounded bg-gray-50 text-sm">
+                        <div class="flex justify-between mb-1"><span>${s.l}</span><span class="font-bold">${p}%</span></div>
+                        <div class="w-full bg-gray-200 h-1.5 rounded"><div class="h-1.5 ${p<70?'bg-red-500':'bg-green-600'}" style="width:${p}%"></div></div>
+                    </div>
+                `;
+            }).join('');
+
+            const strengths = [], weaknesses = [];
+            Object.values(stats).forEach(s => {
+                if(s.t > 0) {
+                    const p = s.c/s.t;
+                    if(p >= 0.8) strengths.push(s.l);
+                    if(p < 0.65) weaknesses.push(s.l);
+                }
+            });
+            if(strengths.length === 0) strengths.push("None detected. Immediate remediation required.");
+            if(weaknesses.length === 0) weaknesses.push("Clean sheet. Ready for boards.");
+
+            document.getElementById('strengths-list').innerHTML = strengths.map(s=>`<li>${s}</li>`).join('');
+            document.getElementById('weaknesses-list').innerHTML = weaknesses.map(w=>`<li>${w}</li>`).join('');
+        }
+
+        function downloadReport() {
+            const content = document.getElementById('report-content').innerHTML;
+            const blob = new Blob(['<html><body>' + content + '</body></html>'], {type: 'application/msword'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `HellWeek_Report_${studentId}.doc`;
+            link.click();
+        }
+    </script>
+</body>
+</html>
